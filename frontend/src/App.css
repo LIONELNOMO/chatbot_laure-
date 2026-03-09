@@ -1,0 +1,84 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   App Layout — Responsive (Mobile / Tablette / Desktop)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  /* Dynamic viewport height pour mobile */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+    var(--bg-deepest);
+}
+
+.app__container {
+  display: flex;
+  flex-direction: row;
+  width: 95%;
+  max-width: 1280px;
+  height: 88vh;
+  height: 88dvh;
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TABLETTE (max-width: 1024px)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .app {
+    padding: 10px;
+  }
+
+  .app__container {
+    width: 100%;
+    height: 94vh;
+    height: 94dvh;
+    max-width: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOBILE (max-width: 768px)
+   Le layout passe en COLONNE : Visualizer compact en haut, Chat en dessous
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .app {
+    padding: 0;
+  }
+
+  .app__container {
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  /* Visualizer en haut, Chat en dessous sur mobile */
+  .app__container>.visualizer {
+    order: -1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PETIT MOBILE (max-width: 380px)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+  .app__container {
+    font-size: 14px;
+  }
+}
